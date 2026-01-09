@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right , yellow,green);
+        text-align: center;
+        padding: 50px;
+      }
+      input {
+        padding: 10px;
+        width: 200px;
+        background: linear-gradient(to right , yellow,green);
+        border-radius: 5px;
+        border: 1px solid #ccc;
+      }
+      button {
+        padding: 10px 15px;
+        margin-left: 10px;
+        background: linear-gradient(to right , yellow,green);
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      #value {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+        justify-content: center;
+      }
+      .card {
+        width: 200px;
+        background: linear-gradient(to right , yellow,green);
+        padding: 15px;
+       
+        color: green;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        text-align: center;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+      .card button {
+        background: red;
+        background: linear-gradient(to right , yellow,green);
+        color: white;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>student</h1>
+    <input type="text" id="input" placeholder="Enter student name" />
+    <button onclick="addcom()">Add New student</button>
+
+    <div id="value"></div>
+
+    <script>
+      var val = document.getElementById("value");
+val.innerHTML = localStorage.getItem("campuses") || "";
+
+function addcom() {
+    var inputValue = document.getElementById("input").value;
+    if (inputValue === "") {
+        alert("Write campus");
+        return;
+    }
+
+    val.innerHTML +=
+        '<div class="card" style="margin:5px; padding:5px; border:1px solid #ccc;">' +
+        '<span class="text">' + inputValue + '</span>' +
+        "<br>" +
+        "<button onclick=\"this.parentElement.remove(); localStorage.setItem('campuses', document.getElementById('value').innerHTML)\">Delete</button> " +
+        '<button onclick="editCard(this)">Edit</button>' +
+        "</div>";
+
+    localStorage.setItem("campuses", val.innerHTML);
+    document.getElementById("input").value = "";
+}
+
+function editCard(btn) {
+    let span = btn.parentElement.querySelector(".text");
+    let newName = prompt("Edit name:", span.innerText);
+    if (newName !== null && newName.trim() !== "") {
+        span.innerText = newName;
+        localStorage.setItem("campuses", val.innerHTML);
+    }
+}
+
+    </script>
+</body>
+</html>
